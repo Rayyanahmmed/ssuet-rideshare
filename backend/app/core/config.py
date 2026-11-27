@@ -68,6 +68,8 @@ class Settings(BaseSettings):
     EMAIL_FROM: str = "SSUET RideShare <no-reply@ssuet-rideshare.local>"
     # Links placed inside transactional emails (mobile deep link + admin origin).
     APP_DEEP_LINK_BASE: str = "ssuetrideshare://"
+    # Public web app (Expo web). Email links open here so they work in any phone browser.
+    PUBLIC_WEB_URL: str = "https://ssuet-rideshare-web.vercel.app"
     ADMIN_WEB_URL: str = "http://localhost:5173"
 
     # ---------- University verification ----------

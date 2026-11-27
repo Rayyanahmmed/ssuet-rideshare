@@ -52,7 +52,7 @@ def send_email(to: str, subject: str, body: str) -> bool:
 
 
 def send_verification_email(to: str, full_name: str, raw_token: str) -> bool:
-    link = f"{settings.APP_DEEP_LINK_BASE}verify-email?token={raw_token}"
+    link = f"{settings.PUBLIC_WEB_URL.rstrip('/')}/verify-email?token={raw_token}"
     body = (
         f"Assalam-o-Alaikum {full_name},\n\n"
         "Welcome to SSUET RideShare. Please confirm your email address to finish "
@@ -64,7 +64,7 @@ def send_verification_email(to: str, full_name: str, raw_token: str) -> bool:
 
 
 def send_password_reset_email(to: str, full_name: str, raw_token: str) -> bool:
-    link = f"{settings.APP_DEEP_LINK_BASE}reset-password?token={raw_token}"
+    link = f"{settings.PUBLIC_WEB_URL.rstrip('/')}/reset-password?token={raw_token}"
     body = (
         f"Assalam-o-Alaikum {full_name},\n\n"
         "We received a request to reset your SSUET RideShare password. This link "

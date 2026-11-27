@@ -70,23 +70,25 @@ export default function ResetPasswordScreen() {
           </Card>
         ) : (
           <Card>
-            <Controller
-              control={control}
-              name="token"
-              render={({ field, fieldState }) => (
-                <TextField
-                  label="Reset code"
-                  placeholder="Paste the code here"
-                  icon="key-outline"
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  value={field.value}
-                  onChangeText={field.onChange}
-                  onBlur={field.onBlur}
-                  error={fieldState.error?.message}
-                />
-              )}
-            />
+            {!initialToken ? (
+              <Controller
+                control={control}
+                name="token"
+                render={({ field, fieldState }) => (
+                  <TextField
+                    label="Reset code"
+                    placeholder="Paste the code here"
+                    icon="key-outline"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    value={field.value}
+                    onChangeText={field.onChange}
+                    onBlur={field.onBlur}
+                    error={fieldState.error?.message}
+                  />
+                )}
+              />
+            ) : null}
             <Controller
               control={control}
               name="password"

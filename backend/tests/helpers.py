@@ -27,7 +27,7 @@ def register(client, **overrides) -> dict:
         "full_name": f"Test User {suffix}",
         "email": f"user{suffix}@ssuet.edu.pk",
         "password": "Password123",
-        "phone": f"+92300{suffix[:7].rjust(7, '1')}",
+        "phone": f"+9230{uuid.uuid4().int % 10**8:08d}",
         "role": "STUDENT",
         "university_id": student_id_for(suffix),
         "department": "Computer Science",

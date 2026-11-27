@@ -287,7 +287,7 @@ def test_journey_unverified_member_is_gated_until_an_admin_approves(client, admi
             "full_name": f"Gated Member {suffix}",
             "email": f"member{suffix}@gmail.com",
             "password": "Password123",
-            "phone": f"+92311{suffix[:7].rjust(7, '3')}",
+            "phone": f"+92311{uuid.uuid4().int % 10**7:07d}",
             "role": "STUDENT",
             "university_id": student_id_for(suffix),
             "department": "Computer Science",

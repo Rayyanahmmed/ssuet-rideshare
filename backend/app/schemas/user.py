@@ -10,6 +10,8 @@ Two deliberately different shapes:
 
 from __future__ import annotations
 
+from app.core.phone import normalize_pk_phone
+
 import uuid
 from datetime import datetime
 
@@ -116,6 +118,11 @@ class UserUpdateIn(BaseModel):
     semester: int | None = Field(default=None, ge=1, le=12)
     batch_year: int | None = Field(default=None, ge=2000, le=2100)
     designation: str | None = Field(default=None, max_length=120)
+
+    @field_validator("phone")
+    @classmethod
+    def _phone(cls, value: str | None) -> str | None:
+        return normalize_pk_phone(value) if value is not None else None
 
     @field_validator("full_name", "department", "phone", "home_area")
     @classmethod

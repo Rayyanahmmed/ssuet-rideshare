@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from app.core.phone import normalize_pk_phone
+
 import re
 from datetime import datetime
 
@@ -72,6 +74,11 @@ class RegisterIn(BaseModel):
         if not cleaned:
             raise ValueError("must not be blank")
         return cleaned
+
+    @field_validator("phone")
+    @classmethod
+    def _phone(cls, value: str) -> str:
+        return normalize_pk_phone(value)
 
     @field_validator("university_id")
     @classmethod

@@ -29,7 +29,7 @@ export const signupSchema = z
       .string()
       .min(10, 'Enter a valid phone number')
       .max(20)
-      .regex(/^\+?[0-9\s-]+$/, 'Digits only, e.g. +923001234567'),
+      .regex(/^\+?[0-9\s-]+$/, 'Digits only, e.g. 3001234567'),
     password: passwordRules,
     confirm_password: z.string(),
     role: z.enum(['STUDENT', 'TEACHER']),

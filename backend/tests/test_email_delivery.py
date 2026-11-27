@@ -50,7 +50,7 @@ def test_smtp_send_uses_starttls_login_and_proper_headers(smtp_settings):
     assert message["To"] == "student@ssuet.edu.pk"
     assert message["From"] == "SSUET RideShare <noreply@example.test>"
     assert message["Subject"] == "Confirm your SSUET RideShare email"
-    assert f"ssuetrideshare://verify-email?token={TOKEN}" in message.get_content()
+    assert f"https://ssuet-rideshare-web.vercel.app/verify-email?token={TOKEN}" in message.get_content()
 
 
 def test_reset_email_contains_reset_link_and_expiry(smtp_settings):
@@ -60,7 +60,7 @@ def test_reset_email_contains_reset_link_and_expiry(smtp_settings):
 
     message = server.send_message.call_args.args[0]
     body = message.get_content()
-    assert f"ssuetrideshare://reset-password?token={TOKEN}" in body
+    assert f"https://ssuet-rideshare-web.vercel.app/reset-password?token={TOKEN}" in body
     assert f"expires in {settings.PASSWORD_RESET_TOKEN_MINUTES} minutes" in body
 
 

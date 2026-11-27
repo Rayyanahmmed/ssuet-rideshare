@@ -157,7 +157,7 @@ export default function SignupScreen() {
               render={({ field, fieldState }) => (
                 <TextField
                   label="Email address (your SSUET email)"
-                  placeholder="yourname@ssuet.edu.pk"
+                  placeholder="Enter your email address"
                   icon="mail-outline"
                   autoCapitalize="none"
                   keyboardType="email-address"
@@ -175,14 +175,14 @@ export default function SignupScreen() {
               render={({ field, fieldState }) => (
                 <TextField
                   label="Phone number"
-                  placeholder="+923001234567"
+                  placeholder="3001234567"
                   icon="call-outline"
                   keyboardType="phone-pad"
                   value={field.value}
                   onChangeText={field.onChange}
                   onBlur={field.onBlur}
                   error={fieldState.error?.message ?? fieldErrors.phone}
-                  hint="Shared only with a passenger you have matched with."
+                  hint="Pakistani mobile number. +92 is added automatically. Shared only with a matched passenger."
                 />
               )}
             />
