@@ -15,8 +15,8 @@ from app.schemas.user import UserMeOut
 
 # SSUET student roll number: batch year, F (Fall) or S (Spring), programme, roll number.
 # Example: 2023F-Bcs-301
-STUDENT_ID_PATTERN = re.compile(r"^(\d{4})([FS])-([A-Za-z]{2,6})-(\d{3})$", re.IGNORECASE)
-STUDENT_ID_HELP = "Student ID must look like 2023F-Bcs-301 (batch year, F or S, programme, roll number)."
+STUDENT_ID_PATTERN = re.compile(r"^(\d{4})([FS])-([A-Za-z]{2,6})-(\d{1,3})$", re.IGNORECASE)
+STUDENT_ID_HELP = "Student ID must look like 2023F-Bcs-301 (batch year, F or S, programme, roll number 1 to 999)."
 
 
 def normalize_student_id(value: str) -> str:
@@ -25,7 +25,7 @@ def normalize_student_id(value: str) -> str:
     if match is None:
         raise ValueError(STUDENT_ID_HELP)
     year, season, programme, roll = match.groups()
-    return f"{year}{season.upper()}-{programme.capitalize()}-{roll}"
+    return f"{year}{season.upper()}-{programme.capitalize()}-{int(roll):03d}"
 
 
 PASSWORD_MAX_LENGTH = 128

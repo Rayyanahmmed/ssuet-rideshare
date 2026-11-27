@@ -36,7 +36,8 @@ def test_valid_student_ids_are_normalised(raw, expected):
     [
         "SSUET-2022-101",  # old free-text style
         "2023X-Bcs-301",  # season must be F or S
-        "2023F-Bcs-30",  # roll number must be 3 digits
+        "2023F-Bcs-1000",  # roll number is at most 3 digits
+        "2023F-Bcs-",  # roll number is required
         "2023F-Bcs-3011",
         "23F-Bcs-301",  # year must be 4 digits
         "2023F-B1s-301",  # programme is letters only
@@ -84,3 +85,17 @@ def test_signup_api_stores_normalised_student_id(client):
     me = client.get("/api/v1/users/me", headers=body["headers"])
     assert me.status_code == 200, me.text
     assert me.json()["university_id"] == "2023F-Bcs-301"
+
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [
+        ("2023F-Bcs-0", "2023F-Bcs-000"),
+        ("2023F-Bcs-7", "2023F-Bcs-007"),
+        ("2023F-Bcs-30", "2023F-Bcs-030"),
+        ("2023F-Bcs-301", "2023F-Bcs-301"),
+        ("2023F-Bcs-999", "2023F-Bcs-999"),
+    ],
+)
+def test_roll_numbers_from_0_to_999_are_padded_to_three_digits(raw, expected):
+    assert normalize_student_id(raw) == expected

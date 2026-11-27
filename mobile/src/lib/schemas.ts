@@ -17,9 +17,9 @@ export const loginSchema = z.object({
 });
 export type LoginValues = z.infer<typeof loginSchema>;
 
-/** Fixed SSUET student ID: 4-digit year, F or S, programme letters, 3-digit roll. */
-export const STUDENT_ID_REGEX = /^\d{4}[FS]-[A-Za-z]{2,6}-\d{3}$/i;
-export const STUDENT_ID_HELP = 'Student ID must look like 2023F-Bcs-301 (year, F or S, programme, roll number)';
+/** Fixed SSUET student ID: 4-digit year, F or S, programme letters, roll number 1 to 999. */
+export const STUDENT_ID_REGEX = /^\d{4}[FS]-[A-Za-z]{2,6}-\d{1,3}$/i;
+export const STUDENT_ID_HELP = 'Student ID must look like 2023F-Bcs-301 (year, F or S, programme, roll number 1 to 999)';
 
 export const signupSchema = z
   .object({

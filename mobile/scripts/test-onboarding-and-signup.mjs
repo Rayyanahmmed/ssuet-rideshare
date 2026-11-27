@@ -129,12 +129,12 @@ const idError = (id, role = 'STUDENT') => {
   return issue ? issue.message : null;
 };
 
-for (const good of ['2023F-Bcs-301', '2023s-bcs-045', ' 2024F-Se-120 ']) {
+for (const good of ['2023F-Bcs-301', '2023s-bcs-045', ' 2024F-Se-120 ', '2023F-Bcs-7', '2023F-Bcs-0']) {
   check(`signup accepts student ID "${good}"`, () => {
     eq(idError(good), null, 'id-error ');
   });
 }
-for (const bad of ['SSUET-2022-101', '2023X-Bcs-301', '2023F-Bcs-30', '23F-Bcs-301', '2023F-Bcs-3011', 'abc']) {
+for (const bad of ['SSUET-2022-101', '2023X-Bcs-301', '2023F-Bcs-1000', '23F-Bcs-301', '2023F-Bcs-3011', 'abc']) {
   check(`signup rejects student ID "${bad}"`, () => {
     if (idError(bad) === null) throw new Error('expected an error for ' + bad);
   });

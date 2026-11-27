@@ -195,7 +195,7 @@ export default function SignupScreen() {
                   placeholder={role === 'STUDENT' ? '2023F-Bcs-301' : 'SSUET-EMP-1001'}
                   hint={
                     role === 'STUDENT'
-                      ? 'Format: YEAR, F or S, programme, 3-digit roll. Example: 2023F-Bcs-301'
+                      ? 'Format: YEAR, F or S, programme, roll number 1 to 999. Example: 2023F-Bcs-301'
                       : undefined
                   }
                   icon="card-outline"

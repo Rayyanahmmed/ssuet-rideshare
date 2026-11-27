@@ -230,7 +230,7 @@ export default function VerificationScreen() {
                   <TextField
                     label="ID number"
                     placeholder="2023F-Bcs-301"
-                    hint="Students: YEAR, F or S, programme, 3-digit roll (e.g. 2023F-Bcs-301)"
+                    hint="Students: YEAR, F or S, programme, roll number 1 to 999 (e.g. 2023F-Bcs-301)"
                     icon="card-outline"
                     value={field.value}
                     onChangeText={field.onChange}
